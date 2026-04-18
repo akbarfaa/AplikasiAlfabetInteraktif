@@ -73,7 +73,10 @@ const Quiz = () => {
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
-  const [mascot, setMascot] = useState({ mood: "happy" as const, msg: "Let's play! 🚀" });
+  const [mascot, setMascot] = useState<{ mood: "happy" | "cheer" | "sad" | "wave"; msg: string }>({
+    mood: "happy",
+    msg: "Let's play! 🚀",
+  });
 
   const total = questions.length;
   const current = questions[idx];
