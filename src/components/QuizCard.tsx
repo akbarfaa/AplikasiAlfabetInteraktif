@@ -87,12 +87,12 @@ const QuizCard = ({ question, index, total, onAnswered }: Props) => {
               whileTap={{ scale: 0.96 }}
               animate={
                 wrong
-                  ? { x: [0, -8, 8, -8, 8, 0] }
+                  ? { opacity: 1, y: 0, x: [0, -8, 8, -8, 8, 0] }
                   : correct
-                  ? { scale: [1, 1.1, 1] }
-                  : {}
+                  ? { opacity: 1, y: 0, scale: [1, 1.1, 1] }
+                  : { opacity: 1, y: 0 }
               }
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.5, delay: i * 0.05 }}
               className={`relative flex min-h-[5rem] items-center justify-center gap-2 rounded-2xl border-4 bg-white p-4 font-display text-lg md:text-2xl shadow-soft transition-colors ${
                 correct
                   ? "border-green-500 bg-green-50"
@@ -101,7 +101,6 @@ const QuizCard = ({ question, index, total, onAnswered }: Props) => {
                   : "border-white hover:border-primary/40"
               }`}
               initial={{ opacity: 0, y: 20 }}
-              style={{ animationDelay: `${i * 0.05}s` }}
             >
               {o.emoji && <span className="text-3xl">{o.emoji}</span>}
               <span>{o.label}</span>
